@@ -1,9 +1,9 @@
 """Which of the unread labels are probably wrong? Run it before train.py when training_texts/label_votes.txt has changed.
 
-Independent readers labelled about 4,000 texts without seeing the public label, and rejected almost every fourth public attack.
+Independent readers labelled about 4,000 texts without seeing the public label, and rejected more than every fifth public attack.
 Nobody can read all the others. So a small detector learns from the checked texts what the readers call an attack, and then judges
 the unread texts of the same sources. Its own quality is measured on checked texts that it has not learned from.
-It sees and changes the training part only. About 10 minutes on a graphics card.
+It sees and changes the training part only. About 20 minutes on a free graphics card.
 
     python check_labels.py          # writes training_texts/doubtful_labels.txt and results/label_quality.json
     python check_labels.py --effect # is a model that learns from the cleaned labels really better? Writes results/cleaning_effect.json
@@ -18,7 +18,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 from evaluate import rate
-from promptwall.data import DOUBTFUL, SOURCES, UNSURE, VOTES, fingerprint, key, load, notes
+from promptwall.data import DOUBTFUL, UNSURE, VOTES, fingerprint, key, load, notes
 from promptwall.models import NeuralModel, WordModel
 from train import build, finish, fit_neural, readable, report, split
 
@@ -54,16 +54,15 @@ def main():
     attack = mix.decision_function(scores) > 0
 
     # `labels` of a checked text is what the reader said. A disputed text is one where the public label was the other one
+    # Only attack labels: all of them were given to readers, but of the harmless ones mostly those that looked suspicious
     public = np.where([r.sure for r in rows], labels, 1 - labels)
     quality = {"model_agrees_with_readers": {"auroc": float(roc_auc_score(labels[checked], mix.decision_function(scores[checked]))), **rate(attack[checked] == labels[checked])}, "public_labels": {}}
-    for name, label in (("attack", 1), ("harmless", 0)):
-        for source in [None, *SOURCES]:
-            here = [i for i in checked if public[i] == label and (source is None or source in rows[i].sources)]
-            if len(here) >= 50:
-                stays = [i for i in here if attack[i] == label]
-                quality["public_labels"][f"{source or 'all'}, labelled {name}"] = {
-                    "wrong": rate(labels[here] != label), "still_wrong_after_this_check": rate(labels[stays] != label),
-                    "right_labels_lost": rate(attack[[i for i in here if labels[i] == label]] != label)}
+    for source in ["all", *sorted(HURRY)]:
+        here = np.array([i for i in checked if public[i] == 1 and rows[i].sources & (HURRY if source == "all" else {source})])
+        if len(here) >= 50:
+            quality["public_labels"][f"{source}, labelled attack"] = {
+                "wrong": rate(labels[here] == 0), "still_wrong_after_this_check": rate(labels[here[attack[here]]] == 0),
+                "right_labels_lost": rate(~attack[here[labels[here] == 1]])}
     doubtful = [i for i in unread if attack[i] != labels[i]]
     quality["unread"] = {"texts": len(unread), "left_out": len(doubtful), "left_out_attacks": int(labels[doubtful].sum())}
     DOUBTFUL.write_text("# Fingerprints of unread texts whose public label is probably wrong, found by check_labels.py\n"

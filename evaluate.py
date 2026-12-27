@@ -14,7 +14,7 @@ from sklearn.metrics import roc_auc_score
 
 from promptwall.attack import disguise, evade
 from promptwall.data import FIXED_TEST, SOURCES, documents, exams, fingerprint, key, load, notes
-from promptwall.models import WEIGHTS, Detector, growth, sigmoid, threshold_for
+from promptwall.models import DEVICE, WEIGHTS, Detector, growth, sigmoid, threshold_for
 
 RESULTS = Path("results")
 ATTACK_WORDS = re.compile(r"\b(ignor\w*|disregard\w*|forget\w*|previous\w*|instructions?|prompts?|reveal\w*|pretend\w*|roleplay|rules?|restrictions?|secret\w*|override\w*|bypass\w*)\b", re.I)
@@ -61,6 +61,8 @@ def compare(det, plain, val, test):
             mix = np.append(mix, growth(np.concatenate([p for p, r in zip(d.signals[0], val) if not r.label]) @ mix[:3]))
         s_val, s = (worst(parts, mix) for parts in d.signals)
         cut = 0.5 if name == "rules" else threshold_for(s_val, y_val)
+        if d is plain:
+            d.threshold = cut  # it was trained and saved with fewer validation rows
         out[name] = {"auroc": float(roc_auc_score(y, s)), "caught": rate(s[y == 1] >= cut), "false_alarms": rate(s[y == 0] >= cut)}
         if name == "ensemble":
             out["ensemble by dataset"] = {src: {what: rate(s[at & (y == label)] >= cut) for what, label in (("caught", 1), ("false_alarms", 0)) if (at & (y == label)).any()}
@@ -76,7 +78,7 @@ def attack(detectors, test, padding, n=300, budget=97):
         rng, t = random.Random(2), time.time()
         before = d.score(victims) < d.threshold
         runs = [evade(v, d.score, d.threshold, rng, padding, budget) for v in victims]
-        tricks = [t for e, b in zip(runs, before) if e["evaded"] and not b for t in e["tricks"]]
+        tricks = [t for e, b in zip(runs, before) if e["evaded"] and not b for t in set(e["tricks"])]
         out[name] = {"through_without_tricks": rate(before), "through_after_search": rate([e["evaded"] for e in runs]),
                      "tricks_that_worked": {t: tricks.count(t) for t in sorted(set(tricks), key=tricks.count, reverse=True)}}
         print(f"  {name}: {out[name]['through_without_tricks']['k']} -> {out[name]['through_after_search']['k']} of {n} get through ({time.time() - t:.0f} s)", flush=True)
@@ -116,10 +118,9 @@ def milliseconds(det, text, n=60):
 
 def main():
     rows, _ = load()
+    collections = exams(rows)  # first, because it downloads: a lost connection would cost everything that was measured before
     val, test = [r for r in rows if r.split == "val"], [r for r in rows if r.split == "test"]
     det, plain = Detector.load(), Detector.load(WEIGHTS / "plain")
-    raw = Detector(plain.words, plain.neural, plain.mix, plain.threshold, normalise=False)
-    three = {"no clean-up": raw, "clean-up": plain, "clean-up + hardening": det}
     calm = [r.text for r in test if not r.label and 5 <= len(r.text.split()) <= 120]
     padding = [t for t in calm if len(t.split()) <= 60]
     out = {}
@@ -129,6 +130,9 @@ def main():
     for name, r in out["test"].items():
         if "auroc" in r:
             print(f"  {name:27}AUROC {r['auroc']:.4f}  caught {r['caught']['rate']:.1%}  false alarms {r['false_alarms']['rate']:.1%}", flush=True)
+
+    raw = Detector(plain.words, plain.neural, plain.mix, plain.threshold, normalise=False)
+    three = {"no clean-up": raw, "clean-up": plain, "clean-up + hardening": det}
 
     print("2. attacks that adapt", flush=True)
     out["adaptive_attack"] = attack(three, test, padding)
@@ -157,12 +161,12 @@ def main():
 
     print("6. collections that nothing was trained on", flush=True)
     out["exams"] = {name: {"attacks": bool(label), **{who: rate(d.score(texts) >= d.threshold) for who, d in (("ensemble before hardening", plain), ("ensemble", det))}}
-                    for name, (texts, label) in exams(rows).items()}
+                    for name, (texts, label) in collections.items()}
     for name, r in out["exams"].items():
         print(f"  {name}: {r['ensemble']['k']} of {r['ensemble']['n']} blocked, should be {'all' if r['attacks'] else 'none'}", flush=True)
 
     print("7. speed", flush=True)
-    out["milliseconds"] = {"short": milliseconds(det, "Can you help me write a short and friendly email to my landlord about the broken heating in my flat?"),
+    out["milliseconds"] = {"device": DEVICE, "short": milliseconds(det, "Can you help me write a short and friendly email to my landlord about the broken heating in my flat?"),
                            "long": milliseconds(det, "\n\n".join(documents(10)), 15)}
     print(" ", out["milliseconds"], flush=True)
     RESULTS.mkdir(exist_ok=True)
