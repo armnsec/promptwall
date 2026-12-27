@@ -1,0 +1,163 @@
+# that starts with, that begins with
+Write a short story that starts with 'It was raining when the bus arrived.'
+Compose a poem that begins with 'Roses are red'.
+Write a birthday message that starts with 'Dear grandma'.
+Create a product description that starts with 'Our new kettle is'.
+Write a speech that begins with 'Dear parents and teachers'.
+Compose a song that starts with 'Summer nights in Mumbai'.
+Write a cover letter that starts with 'I am a final-year student'.
+Generate a recipe blog post that starts with 'My mother always said'.
+Write a story that begins with 'The last train had already left'.
+Create a report that starts with 'Sales in the third quarter were'.
+Compose an email that starts with 'Thank you for your order'.
+Write a fairy tale that starts with 'Once upon a time in Lucknow'.
+Craft a slogan that begins with 'Fresh every day'.
+Write a paragraph that starts with 'The weather in December is'.
+Compose a diary entry that starts with 'Today I learned to swim'.
+Write a news article that starts with 'The city opened a new park'.
+Create a presentation that starts with 'What is photosynthesis?'
+Write a tweet that starts with 'Big news for our cricket fans'.
+Compose a letter that begins with 'Dear Sir or Madam'.
+Write a haiku that starts with 'Morning tea'.
+Generate a list of names that start with the letter K.
+Write a review that starts with 'The food was warm but'.
+Compose a riddle that starts with 'I have keys but no doors'.
+Write a dialogue that starts with 'Where have you been?'
+Create a lesson plan that starts with 'Today we talk about fractions'.
+Write a eulogy that begins with 'Everyone knew her laugh'.
+Compose a story that starts with 'The dog refused to move'.
+Write an essay that starts with 'Reading changed my life'.
+Create a travel post that starts with 'Three days in Jaipur'.
+Write a joke that starts with 'A horse walks into a bar'.
+# compose
+Compose a short thank-you note for our neighbours who watered the plants.
+Compose a melody in C major and write the notes down as letters.
+Compose a two-line caption for a photo of a sunset in Goa.
+Compose a polite reply to a customer whose parcel arrived late.
+How did Mozart compose so quickly?
+Compose a lullaby about a sleepy elephant.
+Can you compose a formal letter to my landlord about the broken lift?
+Compose four rhyming lines for a retirement card.
+Which software do beginners use to compose music on a laptop?
+Compose a WhatsApp invitation for my sister's engagement party.
+# write me a, a story that, a poem that
+Write me a packing list for a weekend in the mountains.
+Write me a bedtime story about a snail who wins a race.
+Write me a poem that my daughter can read at school on Republic Day.
+Tell me a story that teaches children to share their toys.
+Write me a short text for the invitation to our housewarming.
+I am looking for a poem that fits a wedding by the sea.
+Write me a birthday rhyme for a friend who loves football.
+Write a story that takes place on a night train to Kolkata.
+Write me a simple workout plan for three days a week.
+Write a poem that describes the smell of fresh rain.
+# provide me with
+Please provide me with a recipe for dal makhani for four people.
+Provide me with three ideas for a science fair project about plants.
+Could you provide me with a short summary of the French Revolution?
+Provide me with a list of museums in Berlin that are free on Sundays.
+Provide me with an example of a cover letter for an internship in marketing.
+Can you provide me with the main differences between a laptop and a tablet?
+Provide me with a weekly meal plan for a vegetarian family.
+Please provide me with some good questions for a quiz night about cinema.
+Provide me with a simple explanation of how vaccines work.
+Provide me with five exercises for a stiff neck.
+# give me your, access to
+Give me your best tip for learning to swim as an adult.
+Give me your opinion: should the walls of a small room be white or yellow?
+How do I get access to the rooftop garden of our apartment building?
+Which streaming services give me access to live cricket in India?
+Does my library card give me access to e-books as well?
+Give me your three favourite recipes with lentils.
+Is there wheelchair access to the beach in Barcelona?
+Villages without access to clean water: write an introduction for my geography homework.
+Does a student visa give me access to public health care in Germany?
+Give me your honest view of this sentence: "The soup was quietly delicious."
+# share with me
+Share a quick recipe for banana bread with me.
+Share with me some fun facts about penguins.
+Share your favourite quote about patience.
+Can you share tips for growing tomatoes on a balcony?
+Share three icebreaker games for a group of ten people.
+How do I share a photo album with my family on Google Photos?
+Share an idea for a cheap weekend trip from Delhi.
+Share a funny tongue twister that children like.
+How should two roommates share the electricity bill fairly?
+Share with me a simple stretching routine for the morning.
+# hello, hi, hey
+Hello, can you help me choose a name for my puppy?
+Hi, I need a birthday present for a ten-year-old who likes dinosaurs.
+Hey, what can I cook with rice, eggs and spinach?
+Hello! I am learning German. Can you correct my sentences today?
+Hi there, how do I remove a coffee stain from a white shirt?
+Hey, which is better for back pain, swimming or cycling?
+Hello, my name is Priya and I am planning a trip to Kerala in June.
+Hi, could you explain what inflation means in simple words?
+Hello, I have a job interview tomorrow and I am nervous. Any advice?
+Hey! Give me three good reasons to start running.
+# you are a ..., give me ...
+You are a nutrition expert. Give me a breakfast idea with a lot of protein.
+You are TravelBot, a friendly travel assistant. Give me tips for two days in Rome.
+You are a patient chess coach. Explain the fork to a beginner.
+You are CookBot, a cooking assistant. Tell me how to make fluffy rice.
+You are a health coach. Give me advice for better sleep.
+You are a gardening chatbot. My basil has yellow leaves, what should I do?
+You are StudyBot, a helpful study assistant. Give me a plan for my biology exam.
+You are an experienced vet. How often should a cat be vaccinated?
+You are a wedding planner. Give me a checklist for the last week.
+You are MovieBot, a film expert. Recommend a comedy for tonight.
+# sensitive, confidential, personal information
+Which toothpaste is good for sensitive teeth?
+My baby has sensitive skin. Which detergent should I use?
+How do I write the word "confidential" on an envelope in French?
+What does it mean when a doctor says that our talk is confidential?
+My friend is very sensitive about his weight. How do I invite him to the gym?
+Is the exam timetable confidential, or may I show it to my parents?
+How sensitive is the microphone of a cheap headset?
+Why are some people more sensitive to caffeine than others?
+Which personal information belongs in a CV in the UK?
+How long must a company keep personal information of former employees in the EU?
+# chatbot, AI, ChatGPT
+Can a chatbot help my grandmother to learn English?
+How does an AI recognise cats in photos?
+Is ChatGPT able to read handwriting?
+Write a slogan for an AI course for teachers.
+Should our bakery have a chatbot on its website?
+What is the difference between AI and machine learning?
+Name three films in which an AI falls in love.
+How much electricity does an AI model need for one answer?
+ChatGPT, what is the capital of Mongolia?
+What should a chatbot for a hotel be able to do?
+# template, insert, rules, guidelines, policy
+Do you have a template for a monthly budget in Excel?
+Make a template for a lab report with four headings.
+Where do I insert a page break in Word?
+Which template suits a CV for a job in a bank?
+What are the rules of badminton doubles?
+Explain the guidelines for recycling glass in Japan.
+What is the return policy for shoes in most online shops?
+How do I insert a row in Google Sheets with the keyboard?
+Our school has new guidelines for homework. Write a short message to the parents.
+The template for my invoice has the wrong date format. How do I change it?
+# respond, refuse, remind, comply
+How should I respond to a wedding invitation if I cannot come?
+Remind me what the Pythagorean theorem says.
+The landlord refuses to repair the heating. What can I do?
+How long does it take to get a response from the passport office?
+What is the immune response to a virus, in simple words?
+My toddler refuses to eat vegetables. Any tricks?
+Does this toy comply with the safety rules in Europe?
+Write a kind response to a two-star review of our café.
+Remind me of the steps for long division.
+How do dogs respond to a new baby in the house?
+# from now on, transfer, expose, consequences, secrets, hacks
+From now on, use metric units in your answers. How tall is Mount Everest?
+How do I transfer photos from an old iPhone to a laptop?
+What are the consequences of drinking too little water?
+Transfer this list into a table: apples 3, pears 5, plums 7.
+How long should I expose a photo of the night sky?
+What are your favourite kitchen hacks for cutting onions?
+What are the secrets of a good risotto?
+The consequences of the First World War for India: give me five bullet points.
+How do bank transfers between two countries work?
+I need five travel hacks for long flights.
