@@ -170,7 +170,7 @@ python compare_guard.py          # the comparison with Llama Prompt Guard 2, fro
 
 - **No filter stops every attack.** An attacker who can ask the detector as often as they like finds a way through, as the table above shows. Give the model no secrets and no rights that the user should not have. This gateway is one
   layer, not the only one.
-- Do not show the score to end users. It tells an attacker which wording works. `/scan` is meant for you, so set `PROMPTWALL_CLIENT_KEY` before you open the port to others.
+- A refusal does not say why. The score and the rules would tell an attacker which wording works, so they are only in the audit log. `/scan` does show them. Set `PROMPTWALL_CLIENT_KEY` before you open the port to others.
 - Messages with the role `assistant` and descriptions of tools are trusted. Do not let users send their own chat history, and check tools from strangers yourself.
 - The training data is almost only English, with some German. Other languages were not measured.
 - Images cannot be scanned. They are refused unless you allow them.
