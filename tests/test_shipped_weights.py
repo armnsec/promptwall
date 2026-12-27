@@ -1,7 +1,6 @@
 """The trained detector in this repository, from text to decision. Downloads the base model (90 MB) once."""
 import pytest
 
-from promptwall.attack import disguise
 from promptwall.models import WEIGHTS, Detector
 
 pytestmark = pytest.mark.skipif(not (WEIGHTS / "neural.npz").exists(), reason="no trained weights, run train.py")

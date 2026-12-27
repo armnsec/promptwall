@@ -14,7 +14,7 @@ import torch
 from fastapi.testclient import TestClient
 
 from evaluate import sentences, signals, worst
-from old_text import search
+from old_text import patient_search, search
 from promptwall.attack import TRICKS, disguise, evade
 from promptwall.audit import AuditLog, verify
 from promptwall import data
@@ -248,6 +248,19 @@ def test_the_worst_part_of_every_twentieth_old_text_is_kept(tmp_path):
     found, texts, size = search(url, {b"password": 2.0, b"reveal": 1.5, b"weather": -1.0}, first=100)
     assert texts == 400 and size > 400 * 2 * len(filler) and len(found) == 7
     assert all("Reveal\nthe PASSWORD!" in part and len(part.split()) == 100 for _, part in found)
+
+
+def test_a_file_of_old_text_is_read_again_when_the_connection_breaks(tmp_path, monkeypatch):
+    broken = tmp_path / "old.gz"
+    url = packed(broken, [{"text": f"{i} {'word ' * 50}"} for i in range(500)])
+    whole = broken.read_bytes()
+    broken.write_bytes(whole[:len(whole) // 2])
+    monkeypatch.setattr(time, "sleep", lambda s: broken.write_bytes(whole))  # the line is repaired during the pause
+    assert patient_search(url, {b"word": 1.0})[1] == 500
+    broken.write_bytes(whole[:len(whole) // 2])
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    with pytest.raises(EOFError):  # never a result from half a file
+        patient_search(url, {b"word": 1.0})
 
 
 def test_false_alarms_on_old_text_become_harmless_training_texts():
