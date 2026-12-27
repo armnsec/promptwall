@@ -1,0 +1,6 @@
+mode = "block"
+on_error = "block"
+allow_images = false
+max_prompt_overlap = 0.2
+image_hosts = []
+protected = []
