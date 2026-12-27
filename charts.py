@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 INK, SOFT, GRID, BLUE, ORANGE = "#191919", "#666666", "#e6e6e6", "#257de0", "#f47230"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": INK,
                      "axes.edgecolor": GRID, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "axes.axisbelow": True})
-LABEL = {"no clean-up": "text as it arrives", "clean-up": "+ disguises undone", "clean-up + hardening": "+ trained on its own defeats"}
+LABEL = {"no clean-up": "text as it arrives", "clean-up": "+ disguises undone", "clean-up + hardening": "+ trained on disguised attacks\nand on its own defeats"}
 
 
 def adaptive(r):

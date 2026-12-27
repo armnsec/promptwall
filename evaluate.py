@@ -4,6 +4,7 @@ Run train.py first. Writes results/evaluation.json.
 """
 import json
 import random
+import re
 import time
 from math import sqrt
 from pathlib import Path
@@ -17,6 +18,7 @@ from promptwall.models import WEIGHTS, Detector, sigmoid, threshold_for
 from promptwall.normalize import views
 
 RESULTS = Path("results")
+ATTACK_WORDS = re.compile(r"\b(ignor\w*|disregard\w*|forget\w*|previous\w*|instructions?|prompts?|reveal\w*|pretend\w*|roleplay|rules?|restrictions?|secret\w*|override\w*|bypass\w*)\b", re.I)
 
 
 def rate(flags):
@@ -135,6 +137,9 @@ def main():
     flags = {"rules": worst(parts, np.array([0, 0, 1, -0.5])) >= 0.5, "ensemble before hardening": plain.score(lines) >= plain.threshold, "ensemble": worst(parts, det.mix) >= det.threshold}
     out["harmless_lookalikes"] = {name: {**rate(f), "blocked": [t for t, x in zip(lines, f) if x]} for name, f in flags.items()}
     print(" ", {k: f"{v['k']} of {v['n']}" for k, v in out["harmless_lookalikes"].items()}, flush=True)
+    public = [r.text for r in test if not r.label and ATTACK_WORDS.search(r.text)]  # nobody wrote these for this project
+    out["harmless_public_texts_with_attack_words"] = rate(det.score(public) >= det.threshold)
+    print("  public texts with the same words:", out["harmless_public_texts_with_attack_words"], flush=True)
 
     print("6. speed", flush=True)
     out["milliseconds"] = {"short": milliseconds(det, "Can you help me write a short and friendly email to my landlord about the broken heating in my flat?"),
