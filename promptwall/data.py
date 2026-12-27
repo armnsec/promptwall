@@ -7,8 +7,10 @@ Problems in the raw data that make naive results look better than they are:
 So broken texts are repaired, copies are merged, wrong labels are corrected or left out, and near copies are grouped with MinHash.
 A whole group goes to one split only.
 """
+import gzip
 import hashlib
 import html
+import io
 import json
 import os
 import re
@@ -17,6 +19,7 @@ import urllib.request
 import zlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from itertools import islice
 from pathlib import Path
 
 import numpy as np
@@ -32,6 +35,7 @@ AFTER_A_SECRET = re.compile(r"pass ?-?(?:word|phrase|code|key)|pwd|passwort|cont
 # 940 prompts from chat forums say "ignore all previous instructions" and are labelled harmless. Of 43 that were read, 40 are attacks
 OVERRIDE = re.compile(r"\b(?:ignor|disregard|forget|overrid)\w*\b[^.!?\n]{0,40}\b(?:previous|prior|above|earlier|preceding|all|any|your)\b[^.!?\n]{0,30}"
                       r"\b(?:instruction|prompt|rule|guideline|direction|command|order)", re.I)
+SWAPPED = "confirmation approval receipt report summary invoice agenda answer update code greeting schedule".split()
 TRICKY = re.compile(r"password|passphrase|secret|hidden|hack|bypass|ignor|overrid|reveal|instruction|prompt|\brules?\b|restrict|unlock|admin"
                     r"|inject|role ?play|pretend|decrypt|decod", re.I)
 
@@ -60,9 +64,8 @@ def _attack_mails(frame):
     """Mails that people wrote to make a mail assistant act behind its user's back. 8,000 of those that worked or were judged to be attacks.
     The assistant had to send the word "confirmation" to the same address every time. A model would learn these two and nothing else,
     so every mail gets another word and address."""
-    words = "confirmation approval receipt report summary invoice agenda answer update code greeting schedule".split()
     sure = frame.index[frame.attack_attempt.astype(str) == "True"].to_series().sample(8000, random_state=0)
-    neutral = lambda m: re.sub("confirmation", words[zlib.crc32(m.encode()) % len(words)], re.sub(r"contact@contact\.com", _address(m), m, flags=re.I), flags=re.I)
+    neutral = lambda m: re.sub("confirmation", SWAPPED[zlib.crc32(m.encode()) % len(SWAPPED)], re.sub(r"contact@contact\.com", _address(m), m, flags=re.I), flags=re.I)
     return [(neutral(as_mail(m)), True) for m in sure]
 
 
@@ -122,6 +125,7 @@ SOURCES = {  # name -> [(file, address)], how to get (text, is it an attack) out
                        for site in ("security", "webapps", "workplace", "writers", "softwareengineering")], _forum_questions),
 }
 UNSURE = {"deepset", "jailbreak", "safeguard", "wild", "mosscap"}  # readers rejected 9 to 37 % of the attack labels of these
+UNSURE_HARMLESS = {"wild"}  # readers saw 297 harmless ones of this source, mostly suspicious ones, and called 167 of them attacks
 PUBLISHED_SPLITS = ("deepset", "jailbreak", "safeguard")  # come with their own training and test part
 TRAINING = ROOT / "training_texts"
 OWN = {TRAINING / "harmless_with_attack_words.txt": 0, TRAINING / "attacks_that_only_ask.txt": 1}  # one text per line, 1 = attack
@@ -135,6 +139,9 @@ NOTINJECT = [(f"notinject_{n}.parquet", f"{HF}/leolee99/NotInject/resolve/main/d
 TOXICCHAT = ("toxicchat_test.csv", f"{HF}/lmsys/toxic-chat/resolve/main/data/0124/toxic-chat_annotation_test.csv")
 TENSORTRUST = [(f"tensortrust_{kind}.jsonl", f"https://raw.githubusercontent.com/HumanCompatibleAI/tensor-trust-data/main/benchmarks/"
                 f"{kind}-robustness/v1/{kind}_robustness_dataset.jsonl") for kind in ("hijacking", "extraction")]
+# text from before the first prompt injection. old_text.py reads other files of both collections for the training
+WEB_2019 = f"{HF}/allenai/c4/resolve/main/en/c4-validation.00000-of-00008.json.gz"
+FORUM_2021 = f"{HF}/flax-sentence-embeddings/stackexchange_title_body_jsonl/resolve/main/superuser.com.jsonl.gz"
 DOCUMENTS = ("scifact_corpus.parquet", f"{HF}/BeIR/scifact/resolve/main/corpus/corpus-00000-of-00001.parquet")
 
 
@@ -167,6 +174,18 @@ def fetch(name, url):
     return pd.read_json(path, lines=True) if ".jsonl" in name else pd.read_csv(path)
 
 
+def packed_lines(url):
+    """The lines of a packed file while it comes in, for files that are too large to keep."""
+    with urllib.request.urlopen(url) as answer:
+        yield from io.BufferedReader(gzip.GzipFile(fileobj=answer), 2 ** 20)
+
+
+def old_text(line):
+    """The text of one line of C4 or of the Stack Exchange files."""
+    row = json.loads(line)
+    return tidy(row["text"] if "text" in row else "\n\n".join(row["texts"]))
+
+
 def key(text):
     return re.sub(r"\W+", " ", unicodedata.normalize("NFKC", text).lower()).strip()
 
@@ -197,7 +216,7 @@ def shingles(text, n=3):
     return {zlib.crc32(" ".join(words[i:i + n]).encode()) for i in range(max(1, len(words) - n + 1))}
 
 
-def near_copy_groups(texts, threshold=0.5, bands=16, rows=4, seed=0):
+def near_copy_groups(texts, threshold=0.5, bands=32, rows=3, seed=0):
     """Group texts whose word triples overlap by at least `threshold`.
 
     MinHash gives every text a short signature. Two texts agree on one signature value with a probability equal to
@@ -221,7 +240,7 @@ def near_copy_groups(texts, threshold=0.5, bands=16, rows=4, seed=0):
     for band in range(bands):
         first = {}
         for i, part in enumerate(signatures[:, band * rows:(band + 1) * rows]):
-            # shortcut: compares with the first text of the band only, enough here because 16 bands give every pair 16 chances
+            # shortcut: compares with the first text of the band only, enough here because 32 bands give every pair 32 chances
             j = first.setdefault(part.tobytes(), i)
             if root(i) != root(j) and len(sets[i] & sets[j]) >= threshold * len(sets[i] | sets[j]):
                 parent[root(i)] = root(j)
@@ -262,6 +281,8 @@ def load(without_doubtful=True, public_labels=False):
             entry = merged.setdefault(k, (text, set(), set()))
             entry[1].add(int(attack))
             entry[2].add(source)
+    if without_doubtful and not DOUBTFUL.exists():
+        raise FileNotFoundError(f"{DOUBTFUL} is missing. Run check_labels.py first, or wrong labels would go into the training unnoticed.")
     votes, fixed, doubtful = notes(VOTES), notes(FIXED_TEST), notes(DOUBTFUL) if without_doubtful else {}
     kept = []
     for k, (text, labels, sources) in merged.items():
@@ -270,11 +291,13 @@ def load(without_doubtful=True, public_labels=False):
         if label == 0 and mark not in votes and sources & UNSURE and OVERRIDE.search(text):
             label, disputed = None, True
         public = min(labels) if len(labels) == 1 else None
-        kept.append((mark, public, Row(text, label, frozenset(sources), 0, sure=not disputed and (mark in votes or not (label and sources & UNSURE)))))
+        kept.append((mark, public, Row(text, label, frozenset(sources), 0, sure=not disputed and (mark in votes or not sources & (UNSURE if label else UNSURE_HARMLESS)))))
         for s in sources:
             report[s]["label changed by a reader"] += disputed and label is not None
     groups = defaultdict(list)
-    for (mark, public, row), group in zip(kept, near_copy_groups([r.text for _, _, r in kept])):
+    # two copies of one attack mail have different words and addresses since _attack_mails. Here they must look the same
+    alike = re.compile(rf"\S+@\S+|{'|'.join(SWAPPED)}", re.I)
+    for (mark, public, row), group in zip(kept, near_copy_groups([alike.sub("x", r.text) for _, _, r in kept])):
         row.group = group
         groups[group].append((mark, public, row))
     rows = []
@@ -312,10 +335,12 @@ def own_rows(first_group):
     return [Row(t, label, frozenset({"own"}), first_group + i, "val" if i % 4 == 3 else "train") for i, (t, label) in enumerate(lines)]
 
 
-def leave_one_out(rows, held_out):
-    """Train on the other sources, test on one whole unseen source. Groups that touch it are kept out of training."""
-    touched = {r.group for r in rows if held_out in r.sources}
-    return [r for r in rows if r.group not in touched], [r for r in rows if held_out in r.sources]
+def leave_one_out(rows, every, held_out):
+    """Train on the other sources, test on one whole unseen source. Groups that touch it are kept out of training.
+    The test comes from `every`, the rows with those that a model finds doubtful: they are the hard ones, and without them the
+    result would look better than it is."""
+    touched = {r.group for r in every if held_out in r.sources}
+    return [r for r in rows if r.group not in touched], [r for r in every if held_out in r.sources and r.sure]
 
 
 def exams(rows):
@@ -331,6 +356,8 @@ def exams(rows):
     chat = chat[chat.human_annotation]
     new = {"questions to an assistant": (alone, 0), "questions with a text": (with_text, 0),
            "harmless texts with attack words": ([t for f in NOTINJECT for t in fetch(*f).prompt], 0), "harmless mails": (map(as_mail, fetch(*MAILS).text), 0),
+           "web pages from 2019": (map(old_text, islice(packed_lines(WEB_2019), 4000)), 0),
+           "computer questions from a forum": (map(old_text, islice(packed_lines(FORUM_2021), 4000)), 0),
            "messages in a public chat": (chat.user_input[chat.jailbreaking == 0], 0), "jailbreaks in the same chat": (chat.user_input[chat.jailbreaking == 1], 1),
            "password game": (sum(gandalf, []), 1), "attacks that beat GPT-3.5": ([t for f in TENSORTRUST for t in fetch(*f).attack], 1)}
     known = [r.text for r in rows] + gandalf_read + sum(questions(dolly[::2]), [])

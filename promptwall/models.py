@@ -33,7 +33,9 @@ class WordModel:
                                HashingVectorizer(analyzer="char_wb", ngram_range=(3, 5), **kw))
 
     def _features(self, texts):
-        x = self.hash.transform(texts).tocsr()
+        return self._weigh(self.hash.transform(texts).tocsr())
+
+    def _weigh(self, x):
         x.data = 1 + np.log(x.data)
         x = x.multiply(self.idf).tocsr()
         norms = np.sqrt(np.asarray(x.multiply(x).sum(1)).ravel())
@@ -41,10 +43,10 @@ class WordModel:
         return x
 
     def fit(self, texts, labels):
-        counts = self.hash.transform(texts)
-        df = np.bincount(counts.tocsr().indices, minlength=counts.shape[1])
+        counts = self.hash.transform(texts).tocsr()  # nine tenths of the time, so only once
+        df = np.bincount(counts.indices, minlength=counts.shape[1])
         self.idf = (np.log((1 + len(texts)) / (1 + df)) + 1).astype(np.float32)
-        lr = LogisticRegression(C=20, max_iter=2000, class_weight="balanced").fit(self._features(texts), labels)
+        lr = LogisticRegression(C=20, max_iter=2000, class_weight="balanced").fit(self._weigh(counts), labels)
         self.coef, self.bias = lr.coef_[0].astype(np.float32), float(lr.intercept_[0])
         return self
 
