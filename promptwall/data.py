@@ -176,7 +176,7 @@ def fetch(name, url):
 
 def packed_lines(url):
     """The lines of a packed file while it comes in, for files that are too large to keep."""
-    with urllib.request.urlopen(url) as answer:
+    with urllib.request.urlopen(url, timeout=60) as answer:
         yield from io.BufferedReader(gzip.GzipFile(fileobj=answer), 2 ** 20)
 
 
