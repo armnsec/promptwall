@@ -1,4 +1,4 @@
-# Fingerprints of the test texts of the first versions. They stay test texts for ever, so every version is measured on them.
+# Fingerprints of the test texts of the first versions. They never go into the training. Those with a sure label are still in the test.
 0043ea4398ff
 005118c3e858
 006e408d293d
