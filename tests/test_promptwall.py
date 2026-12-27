@@ -20,7 +20,7 @@ from promptwall.audit import AuditLog, verify
 from promptwall import data
 from promptwall.data import OWN, Row, exams, leave_one_out, near_copy_groups
 from promptwall.gateway import WITHHELD, create_app
-from promptwall.models import Detector, LoRA, growth
+from promptwall.models import DEVICE, Detector, LoRA, growth
 from promptwall.normalize import views
 from promptwall.output_guard import StreamGuard, luhn, prompt_overlap, redact, verhoeff
 from promptwall.policy import Policy
@@ -286,10 +286,10 @@ def test_a_long_attack_gives_two_training_texts():
 
 def test_the_best_epoch_is_kept():
     class Tiny:
-        net, head = torch.nn.Sequential(LoRA(torch.nn.Linear(2, 2), 1)), torch.nn.Linear(2, 1)
+        net, head = torch.nn.Sequential(LoRA(torch.nn.Linear(2, 2), 1)).to(DEVICE), torch.nn.Linear(2, 1).to(DEVICE)
 
         def forward(self, texts):
-            return self.head(self.net(torch.tensor([[float(len(t)), 1.0] for t in texts])))[:, 0]
+            return self.head(self.net(torch.tensor([[float(len(t)), 1.0] for t in texts], device=DEVICE)))[:, 0]
 
     model, after = Tiny(), []
 
