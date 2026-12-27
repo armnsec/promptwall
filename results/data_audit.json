@@ -1,0 +1,37 @@
+{
+  "raw_rows": 12264,
+  "after_removing_copies": 11532,
+  "contradicting_labels_removed": 7,
+  "prompts_found_in_two_datasets": 504,
+  "published_splits": {
+    "deepset": {
+      "test_rows": 116,
+      "also_in_train": 0
+    },
+    "jailbreak": {
+      "test_rows": 262,
+      "also_in_train": 13
+    },
+    "safeguard": {
+      "test_rows": 2060,
+      "also_in_train": 47
+    }
+  },
+  "near_copy_groups": 300,
+  "rows_in_those_groups": 804,
+  "largest_group": 15,
+  "splits": {
+    "train": {
+      "rows": 8074,
+      "attacks": 2364
+    },
+    "val": {
+      "rows": 1147,
+      "attacks": 354
+    },
+    "test": {
+      "rows": 2304,
+      "attacks": 713
+    }
+  }
+}

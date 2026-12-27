@@ -1,0 +1,10 @@
+{
+  "attacks_tried_in_hardening": 250,
+  "got_through_and_learned": 66,
+  "val": {
+    "rows": 1208,
+    "auroc": 0.9986041096071661,
+    "caught": 0.980225988700565,
+    "false_alarms": 0.00936768149882904
+  }
+}

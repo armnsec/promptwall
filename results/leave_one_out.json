@@ -1,0 +1,53 @@
+{
+  "deepset": {
+    "trained_on_rows": 9980,
+    "ensemble": {
+      "rows": 657,
+      "auroc": 0.8862077674807174,
+      "caught": 0.16279069767441862,
+      "false_alarms": 0.005012531328320802
+    },
+    "same_model_on_known_data": {
+      "rows": 1127,
+      "auroc": 0.999783703004562,
+      "caught": 0.9935897435897436,
+      "false_alarms": 0.0098159509202454
+    },
+    "word_model_auroc": 0.8600376911270424,
+    "neural_model_auroc": 0.8131472091080414
+  },
+  "jailbreak": {
+    "trained_on_rows": 9421,
+    "ensemble": {
+      "rows": 1267,
+      "auroc": 0.9521283223108781,
+      "caught": 0.9236883942766295,
+      "false_alarms": 0.23981191222570533
+    },
+    "same_model_on_known_data": {
+      "rows": 1036,
+      "auroc": 0.9978929427629607,
+      "caught": 0.9859154929577465,
+      "false_alarms": 0.009308510638297872
+    },
+    "word_model_auroc": 0.9516548634195693,
+    "neural_model_auroc": 0.8904391206622444
+  },
+  "safeguard": {
+    "trained_on_rows": 1459,
+    "ensemble": {
+      "rows": 10105,
+      "auroc": 0.8977761028725431,
+      "caught": 0.4661851608667104,
+      "false_alarms": 0.024791046890494405
+    },
+    "same_model_on_known_data": {
+      "rows": 164,
+      "auroc": 0.9906363055969355,
+      "caught": 0.8108108108108109,
+      "false_alarms": 0.007874015748031496
+    },
+    "word_model_auroc": 0.8624359434787384,
+    "neural_model_auroc": 0.8904595698742901
+  }
+}

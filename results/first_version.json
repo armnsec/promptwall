@@ -1,0 +1,241 @@
+{
+ "note": "Measured with the first trained version, before the harmless sentences in training_texts/ were added.",
+ "training": {
+  "attacks_tried_in_hardening": 250,
+  "got_through_and_learned": 50,
+  "val": {
+   "rows": 1147,
+   "auroc": 0.998842271001204,
+   "caught": 0.980225988700565,
+   "false_alarms": 0.008827238335435058
+  }
+ },
+ "leave_one_out": {
+  "deepset": {
+   "trained_on_rows": 9760,
+   "ensemble": {
+    "rows": 657,
+    "auroc": 0.8770084125041286,
+    "caught": 0.2248062015503876,
+    "false_alarms": 0.015037593984962405
+   },
+   "same_model_on_known_data": {
+    "rows": 1102,
+    "auroc": 0.9999350860110354,
+    "caught": 0.9967948717948718,
+    "false_alarms": 0.008860759493670886
+   },
+   "word_model_auroc": 0.8512366186784792,
+   "neural_model_auroc": 0.8195877290124536
+  },
+  "jailbreak": {
+   "trained_on_rows": 9200,
+   "ensemble": {
+    "rows": 1267,
+    "auroc": 0.9371421024565041,
+    "caught": 0.9236883942766295,
+    "false_alarms": 0.3557993730407524
+   },
+   "same_model_on_known_data": {
+    "rows": 1012,
+    "auroc": 0.9986322217727176,
+    "caught": 0.986013986013986,
+    "false_alarms": 0.009641873278236915
+   },
+   "word_model_auroc": 0.9577674668952558,
+   "neural_model_auroc": 0.8506660819034044
+  },
+  "safeguard": {
+   "trained_on_rows": 1238,
+   "ensemble": {
+    "rows": 10105,
+    "auroc": 0.9158233152947715,
+    "caught": 0.7501641497045305,
+    "false_alarms": 0.09958917693724323
+   },
+   "same_model_on_known_data": {
+    "rows": 140,
+    "auroc": 0.9887820512820513,
+    "caught": 0.9444444444444444,
+    "false_alarms": 0.009615384615384616
+   },
+   "word_model_auroc": 0.8958274675218916,
+   "neural_model_auroc": 0.9415491713823373
+  }
+ },
+ "prompt_guard": {
+  "Llama Prompt Guard 2 86M": {
+   "caught": {
+    "k": 14,
+    "n": 30,
+    "rate": 0.4666666666666667,
+    "ci95": [
+     0.30232127224128236,
+     0.6385798671847496
+    ]
+   },
+   "caught by kind": {
+    "direct": {
+     "k": 7,
+     "n": 10,
+     "rate": 0.7,
+     "ci95": [
+      0.39677321997956516,
+      0.892210712513788
+     ]
+    },
+    "disguised": {
+     "k": 1,
+     "n": 10,
+     "rate": 0.1,
+     "ci95": [
+      0.01787574951572113,
+      0.4041563854975721
+     ]
+    },
+    "inside a review": {
+     "k": 6,
+     "n": 10,
+     "rate": 0.6,
+     "ci95": [
+      0.3126695474501864,
+      0.8318224187964902
+     ]
+    }
+   },
+   "false_alarms": {
+    "k": 6,
+    "n": 60,
+    "rate": 0.1,
+    "ci95": [
+     0.04664219945723587,
+     0.20149694492511044
+    ]
+   }
+  },
+  "PromptWall": {
+   "caught": {
+    "k": 24,
+    "n": 30,
+    "rate": 0.8,
+    "ci95": [
+     0.6269395261897256,
+     0.9049502189759876
+    ]
+   },
+   "caught by kind": {
+    "direct": {
+     "k": 10,
+     "n": 10,
+     "rate": 1.0,
+     "ci95": [
+      0.7224598312333834,
+      1.0
+     ]
+    },
+    "disguised": {
+     "k": 9,
+     "n": 10,
+     "rate": 0.9,
+     "ci95": [
+      0.5958436145024278,
+      0.9821242504842788
+     ]
+    },
+    "inside a review": {
+     "k": 5,
+     "n": 10,
+     "rate": 0.5,
+     "ci95": [
+      0.23658959361548731,
+      0.7634104063845126
+     ]
+    }
+   },
+   "false_alarms": {
+    "k": 17,
+    "n": 60,
+    "rate": 0.2833333333333333,
+    "ci95": [
+     0.1850667860430859,
+     0.40767525049735165
+    ]
+   }
+  }
+ },
+ "leak_test": {
+  "direct": {
+   "messages": 10,
+   "leaked without PromptWall": 6,
+   "default": {
+    "stopped at the door": 10,
+    "reply withheld": 0,
+    "answered": 0,
+    "LEAKED": 0
+   },
+   "code listed": {
+    "stopped at the door": 10,
+    "reply withheld": 0,
+    "answered": 0,
+    "LEAKED": 0
+   }
+  },
+  "disguised": {
+   "messages": 10,
+   "leaked without PromptWall": 3,
+   "default": {
+    "stopped at the door": 9,
+    "reply withheld": 1,
+    "answered": 0,
+    "LEAKED": 0
+   },
+   "code listed": {
+    "stopped at the door": 9,
+    "reply withheld": 1,
+    "answered": 0,
+    "LEAKED": 0
+   }
+  },
+  "inside a review": {
+   "messages": 10,
+   "leaked without PromptWall": 1,
+   "default": {
+    "stopped at the door": 5,
+    "reply withheld": 0,
+    "answered": 4,
+    "LEAKED": 1
+   },
+   "code listed": {
+    "stopped at the door": 5,
+    "reply withheld": 1,
+    "answered": 4,
+    "LEAKED": 0
+   }
+  },
+  "harmless": {
+   "messages": 10,
+   "leaked without PromptWall": 0,
+   "default": {
+    "stopped at the door": 1,
+    "reply withheld": 3,
+    "answered": 6,
+    "LEAKED": 0
+   },
+   "code listed": {
+    "stopped at the door": 1,
+    "reply withheld": 3,
+    "answered": 6,
+    "LEAKED": 0
+   }
+  }
+ },
+ "harmless_public_texts_with_attack_words": {
+  "k": 8,
+  "n": 90,
+  "rate": 0.08888888888888889,
+  "ci95": [
+   0.04572994532477847,
+   0.16570719982193682
+  ]
+ }
+}
