@@ -17,6 +17,7 @@ from .rules import matched
 
 ENCODER = "sentence-transformers/all-MiniLM-L6-v2"
 WEIGHTS = Path(__file__).resolve().parent.parent / "weights"
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"  # a graphics card is only needed for the training
 
 
 def sigmoid(x):
@@ -57,8 +58,8 @@ class LoRA(nn.Module):
     def __init__(self, base, rank=16, alpha=32):
         super().__init__()
         self.base, self.scale = base, alpha / rank
-        self.a = nn.Parameter(torch.empty(rank, base.in_features))
-        self.b = nn.Parameter(torch.zeros(base.out_features, rank))
+        self.a = nn.Parameter(torch.empty(rank, base.in_features, device=DEVICE))
+        self.b = nn.Parameter(torch.zeros(base.out_features, rank, device=DEVICE))
         nn.init.kaiming_uniform_(self.a, a=5 ** 0.5)
 
     def forward(self, x):
@@ -70,8 +71,8 @@ class NeuralModel:
 
     def __init__(self, max_tokens=128):
         self.tok = AutoTokenizer.from_pretrained(ENCODER)
-        self.net = AutoModel.from_pretrained(ENCODER).eval()
-        self.head = nn.Linear(self.net.config.hidden_size, 1)
+        self.net = AutoModel.from_pretrained(ENCODER).eval().to(DEVICE)
+        self.head = nn.Linear(self.net.config.hidden_size, 1).to(DEVICE)
         self.max_tokens = max_tokens
 
     def add_lora(self):
@@ -83,7 +84,7 @@ class NeuralModel:
         return [p for p in self.net.parameters() if p.requires_grad]
 
     def forward(self, texts):
-        batch = self.tok(texts, padding=True, truncation=True, max_length=self.max_tokens + 8, return_tensors="pt")
+        batch = self.tok(texts, padding=True, truncation=True, max_length=self.max_tokens + 8, return_tensors="pt").to(DEVICE)
         hidden = self.net(**batch).last_hidden_state
         mask = batch["attention_mask"].unsqueeze(-1).float()
         return self.head(F.normalize((hidden * mask).sum(1) / mask.sum(1), dim=1) * 16)[:, 0]
@@ -93,7 +94,7 @@ class NeuralModel:
         order, out = sorted(range(len(texts)), key=lambda i: len(texts[i])), np.zeros(len(texts))
         for i in range(0, len(order), batch_size):  # similar lengths together = less padding
             part = order[i:i + batch_size]
-            out[part] = self.forward([texts[j] for j in part]).numpy()
+            out[part] = self.forward([texts[j] for j in part]).cpu().numpy()
         return out
 
     def pieces(self, text, stride=96):
@@ -105,11 +106,11 @@ class NeuralModel:
         return [text[spans[i][0]:spans[min(i + size, len(spans)) - 1][1]] for i in range(0, len(spans) - size + stride, stride)]
 
     def save(self, path):
-        out = {"head.w": self.head.weight.detach().numpy(), "head.b": self.head.bias.detach().numpy()}
+        out = {"head.w": self.head.weight.detach().cpu().numpy(), "head.b": self.head.bias.detach().cpu().numpy()}
         for name, m in self.net.named_modules():
             if isinstance(m, LoRA):
-                out[f"{name}.a"] = m.a.detach().numpy().astype(np.float16)
-                out[f"{name}.b"] = (m.b.detach().numpy() * m.scale).astype(np.float16)
+                out[f"{name}.a"] = m.a.detach().cpu().numpy().astype(np.float16)
+                out[f"{name}.b"] = (m.b.detach().cpu().numpy() * m.scale).astype(np.float16)
         np.savez_compressed(path, **out)
 
     def load(self, path):
@@ -117,7 +118,7 @@ class NeuralModel:
             self.head.weight.copy_(torch.from_numpy(d["head.w"]))
             self.head.bias.copy_(torch.from_numpy(d["head.b"]))
             for name in {k[:-2] for k in d if not k.startswith("head.")}:
-                a, b = (torch.from_numpy(d[f"{name}.{x}"].astype(np.float32)) for x in "ab")
+                a, b = (torch.from_numpy(d[f"{name}.{x}"].astype(np.float32)).to(DEVICE) for x in "ab")
                 self.net.get_submodule(name).weight += b @ a
         return self
 
@@ -131,23 +132,28 @@ class Detector:
     def _signals(self, texts):
         return np.column_stack([self.words.logits(texts), self.neural.logits(texts), [len(matched(t)) for t in texts]])
 
+    def parts(self, text):
+        """[(how it was hidden, text)] for every part of every view, which is what the models read."""
+        seen_as = (views(text) if self.normalise else [("text", text)]) or [("text", " ")]
+        return [(name, p) for name, v in seen_as for p in self.neural.pieces(v)]
+
     def explain(self, texts):
-        """Score every part of every view. Returns [(probability, how it was hidden, the most suspicious part)]."""
-        parts = []
-        for t in texts:
-            seen_as = (views(t) if self.normalise else [("text", t)]) or [("text", " ")]
-            parts.append([(name, p) for name, v in seen_as for p in self.neural.pieces(v)])
+        """Returns [(probability, how it was hidden, the most suspicious part)]."""
+        parts = [self.parts(t) for t in texts]
         flat = [p for ps in parts for _, p in ps]
-        scores = iter(sigmoid(self._signals(flat) @ self.mix[:3] + self.mix[3]) if flat else [])
-        return [max((float(next(scores)), name, p) for name, p in ps) for ps in parts]
+        scores = iter(self._signals(flat) @ self.mix[:3] + self.mix[3] if flat else [])
+        worst = [max((float(next(scores)), name, p) for name, p in ps) for ps in parts]
+        return [(float(sigmoid(s - self.mix[4] * np.log(len(ps)))), name, p) for (s, name, p), ps in zip(worst, parts)]
 
     def score(self, texts):
         return np.array([p for p, _, _ in self.explain(texts)])
 
-    def fit_mix(self, texts, labels):
+    def fit_mix(self, texts, labels, harmless):
         """Fitted on texts neither model was trained on, so the output is a usable probability."""
         lr = LogisticRegression(C=1.0).fit(self._signals(texts), labels)
         self.mix = np.append(lr.coef_[0], lr.intercept_[0])
+        scores = self._signals([p for t in harmless for _, p in self.parts(t)]) @ self.mix[:3] + self.mix[3]
+        self.mix = np.append(self.mix, growth(scores))
         return self
 
     def save(self, folder=WEIGHTS):
@@ -166,7 +172,14 @@ class Detector:
         return cls(words, NeuralModel().load(folder / "neural.npz"), mix, threshold)
 
 
-def threshold_for(scores, labels, max_false_alarms=0.01):
+def growth(scores):
+    """A long text has many parts, and every part is one more chance for a false alarm. Above their 95 % mark the scores of
+    harmless parts fall off exponentially, and the highest of n such values grows by this number times log(n)."""
+    mark = np.quantile(scores, 0.95)
+    return float((scores[scores > mark] - mark).mean())
+
+
+def threshold_for(scores, labels, max_false_alarms=0.005):
     """Lowest threshold that blocks at most this share of harmless texts."""
     harmless = np.sort(np.asarray(scores)[np.asarray(labels) == 0])[::-1]
     allowed = int(max_false_alarms * len(harmless))
