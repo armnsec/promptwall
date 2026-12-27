@@ -62,8 +62,8 @@ def untrusted_texts(messages, allow_images=False):
     return out
 
 
-def error(status, kind, message, **extra):
-    return JSONResponse({"error": {"type": kind, "message": message, **extra}}, status)
+def error(status, kind, message):
+    return JSONResponse({"error": {"type": kind, "message": message}}, status)
 
 
 def create_app(detector, policy, audit, upstream, upstream_key="", client_key="", transport=None):
@@ -152,7 +152,8 @@ def create_app(detector, policy, audit, upstream, upstream_key="", client_key=""
                 counts["blocked" if policy.mode == "block" else "would_block"] += 1
                 audit.write("blocked" if policy.mode == "block" else "would_block", text, **v)
                 if policy.mode == "block":
-                    return error(403, "blocked_by_promptwall", "this request looks like a prompt attack", **v)
+                    # score and rules stay in the audit log: they would show an attacker what to change
+                    return error(403, "blocked_by_promptwall", "this request looks like a prompt attack")
 
         # letters only, because undoing leetspeak would change digits; no vowels, so it never forms a word
         canary = "".join(secrets.choice("bcdfghjklmnpqrstvwxz") for _ in range(16))
