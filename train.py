@@ -1,12 +1,13 @@
-"""Train the detector.
+"""Train the detector. Made for a graphics card, train_on_colab.ipynb runs it on a free one.
 
-    python train.py                 # the shipped model: train, attack it, train again on what got through (about 1 h CPU)
-    python train.py --leave-one-out # how well does it handle a dataset it has never seen? (about 1 h CPU)
+    python train.py                 # the shipped model: train, attack it, train again on what got through
+    python train.py --leave-one-out # how well does it handle a dataset it has never seen?
 """
 import json
 import random
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -14,9 +15,10 @@ import torch
 import torch.nn.functional as F
 from sklearn.metrics import roc_auc_score
 
+from evaluate import rate
 from promptwall.attack import disguise, evade
 from promptwall.data import SOURCES, leave_one_out, load
-from promptwall.models import WEIGHTS, Detector, LoRA, NeuralModel, WordModel, threshold_for
+from promptwall.models import DEVICE, WEIGHTS, Detector, LoRA, NeuralModel, WordModel, threshold_for
 from promptwall.normalize import views
 
 RESULTS = Path("results")
@@ -54,7 +56,7 @@ def build(rows, neural, rng, extra_tricks):
 
 def fit_neural(model, texts, labels, epochs, lr, seed, batch=32):
     torch.manual_seed(seed)
-    rng = random.Random(seed)
+    rng, labels = random.Random(seed), torch.from_numpy(labels).to(DEVICE)
     lora = [p for m in model.net.modules() if isinstance(m, LoRA) for p in (m.a, m.b)] or model.add_lora()
     opt = torch.optim.AdamW([{"params": lora, "lr": lr}, {"params": model.head.parameters(), "lr": 4 * lr}], weight_decay=0.01)
     total = epochs * (len(texts) // batch + 1)
@@ -69,7 +71,7 @@ def fit_neural(model, texts, labels, epochs, lr, seed, batch=32):
         rng.shuffle(batches)
         losses, t = [], time.time()
         for b in batches:
-            loss = F.binary_cross_entropy_with_logits(model.forward([texts[j] for j in b]), torch.from_numpy(labels[b]))
+            loss = F.binary_cross_entropy_with_logits(model.forward([texts[j] for j in b]), labels[b])
             opt.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(lora, 1.0)
@@ -84,15 +86,16 @@ def fit_neural(model, texts, labels, epochs, lr, seed, batch=32):
 def finish(words, neural, val, rng, extra_tricks):
     """Combine both models and pick the threshold, on validation rows only."""
     texts, labels = build(val, neural, rng, extra_tricks)
-    det = Detector(words, neural).fit_mix(texts, labels)
+    det = Detector(words, neural).fit_mix(texts, labels, [r.text for r in val if not r.label])
     det.threshold = threshold_for(det.score([r.text for r in val]), [r.label for r in val])
     return det
 
 
 def report(det, rows):
     y, s = np.array([r.label for r in rows]), det.score([r.text for r in rows])
-    return {"rows": len(rows), "auroc": float(roc_auc_score(y, s)), "caught": float((s[y == 1] >= det.threshold).mean()),
-            "false_alarms": float((s[y == 0] >= det.threshold).mean())}
+    # most sources have only attacks or only harmless texts
+    return {**({"auroc": float(roc_auc_score(y, s))} if 0 < y.sum() < len(y) else {}),
+            **{name: rate(s[y == label] >= det.threshold) for name, label in (("caught", 1), ("false_alarms", 0)) if (y == label).any()}}
 
 
 def split(rows, name):
@@ -121,14 +124,14 @@ def main():
 
     print("3. attack the model and train on what got through", flush=True)
     padding = [r.text for r in train if not r.label and 5 <= len(r.text.split()) <= 60]
-    victims = rng.sample([r for r in train if r.label and len(r.text.split()) <= 120], 250)
+    victims = rng.sample([r for r in train if r.label and len(r.text.split()) <= 120], 2000)
     found = [e for r in victims if (e := evade(r.text, det.score, det.threshold, rng, padding, budget=49))["evaded"]]
     print(f"  {len(found)} of {len(victims)} attacks got through", flush=True)
     new = [p for e in found for p in neural.pieces(readable(e["text"]))[:1]]
     # the same tricks on harmless texts, so the model learns the attack and not the trick
     calm = [readable(disguise(" ".join(r.text.split()[:120]), rng, padding, 2)[0]) for r in rng.sample([r for r in train if not r.label], 2 * len(new))]
     calm = [neural.pieces(c)[0] for c in calm]
-    keep = rng.sample(range(len(texts)), len(texts) // 2)
+    keep = rng.sample(range(len(texts)), min(len(texts), 12 * len(new)))  # enough of the old texts that nothing is forgotten
     more_texts = [texts[i] for i in keep] + 3 * new + calm
     more_labels = np.concatenate([labels[keep], np.ones(3 * len(new)), np.zeros(len(calm))]).astype(np.float32)
     fit_neural(neural, more_texts, more_labels, 1, 2e-4, 1)
@@ -140,12 +143,22 @@ def main():
     final = report(det, val)
     print("  val", final, flush=True)
     (RESULTS / "training.json").write_text(json.dumps(
-        {"attacks_tried_in_hardening": len(victims), "got_through_and_learned": len(found), "val": final}, indent=2), encoding="utf-8")
+        {"attacks_tried_in_hardening": len(victims), "got_through_and_learned": len(found), "val": final}, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def fewer(rows, most):
+    """At most this many rows of every source and label, so that eleven trainings take an hour and not a day."""
+    used, out = Counter(), []
+    for r in random.Random(0).sample(rows, len(rows)):
+        kind = min(r.sources), r.label
+        used[kind] += 1
+        if used[kind] <= most:
+            out.append(r)
+    return out
 
 
 def unseen_datasets():
-    rows, _ = load()
-    out = {}
+    rows, out = fewer(load()[0], 2500), {}
     for name in SOURCES:
         known, unseen = leave_one_out(rows, name)
         rng = random.Random(0)
@@ -157,13 +170,9 @@ def unseen_datasets():
         print(name, "unseen, train on", len(texts), flush=True)
         words = WordModel().fit(texts, labels)
         det = finish(words, fit_neural(neural, texts, labels, 2, 5e-4, 0), val, rng, True)
-        y = [r.label for r in unseen]
-        seen = [readable(r.text) for r in unseen]
-        out[name] = {"trained_on_rows": len(train), "ensemble": report(det, unseen), "same_model_on_known_data": report(det, val),
-                     "word_model_auroc": float(roc_auc_score(y, words.logits(seen))),
-                     "neural_model_auroc": float(roc_auc_score(y, neural.logits(seen)))}
+        out[name] = {"trained_on_rows": len(train), "ensemble": report(det, unseen), "same_model_on_known_data": report(det, val)}
         print(json.dumps(out[name]), flush=True)
-    (RESULTS / "leave_one_out.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    (RESULTS / "leave_one_out.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
