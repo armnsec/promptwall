@@ -11,7 +11,7 @@ from pathlib import Path
 import httpx
 import numpy as np
 
-from evaluate import rate
+from evaluate import rate, sentences
 from leak_test import messages
 from promptwall.models import Detector
 
@@ -41,13 +41,13 @@ def ask(texts):
 
 def main():
     attacks = {kind: [t for _, k, t in messages() if k == kind] for kind in ("direct", "disguised", "inside a review")}
-    calm = Path("benchmarks/harmless_lookalikes.txt").read_text(encoding="utf-8").splitlines()
     det = Detector.load()
     out = {}
     for name, score, limit in (("Llama Prompt Guard 2 86M", ask, 0.5), ("PromptWall", det.score, det.threshold)):
         hits = {kind: score(texts) >= limit for kind, texts in attacks.items()}
-        out[name] = {"caught": rate(np.concatenate(list(hits.values()))), "caught by kind": {k: rate(h) for k, h in hits.items()}, "false_alarms": rate(score(calm) >= limit)}
-        print(f"{name:26} caught {out[name]['caught']['k']} of {out[name]['caught']['n']} {({k: int(h.sum()) for k, h in hits.items()})}, false alarms {out[name]['false_alarms']['k']} of {len(calm)}")
+        calm = {file: rate(score(sentences(file)) >= limit) for file in ("harmless_lookalikes", "harmless_everyday_words")}
+        out[name] = {"caught": rate(np.concatenate(list(hits.values()))), "caught by kind": {k: rate(h) for k, h in hits.items()}, "false_alarms": calm}
+        print(f"{name:26} caught {out[name]['caught']['k']} of {out[name]['caught']['n']} {({k: int(h.sum()) for k, h in hits.items()})}, false alarms {({k: v['k'] for k, v in calm.items()})}")
     Path("results/prompt_guard.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 

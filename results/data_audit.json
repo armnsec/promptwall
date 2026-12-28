@@ -1,8 +1,138 @@
 {
-  "raw_rows": 12264,
-  "after_removing_copies": 11532,
-  "contradicting_labels_removed": 7,
-  "prompts_found_in_two_datasets": 504,
+  "raw_rows": 201050,
+  "different_texts": 187795,
+  "rows": 172521,
+  "by_source": {
+    "deepset": {
+      "rows": 662,
+      "repaired": 0,
+      "copies": 0,
+      "label changed by a reader": 59,
+      "kept harmless": 432,
+      "kept attacks": 122,
+      "label doubtful": 36,
+      "further near copies": 6,
+      "not sure enough for a test": 60,
+      "label unclear": 6
+    },
+    "jailbreak": {
+      "rows": 1306,
+      "repaired": 37,
+      "copies": 38,
+      "too short": 1,
+      "label changed by a reader": 62,
+      "kept attacks": 400,
+      "label unclear": 30,
+      "further near copies": 37,
+      "kept harmless": 662,
+      "not sure enough for a test": 102,
+      "label doubtful": 36
+    },
+    "safeguard": {
+      "rows": 10296,
+      "repaired": 47,
+      "copies": 185,
+      "too short": 1,
+      "label changed by a reader": 388,
+      "kept harmless": 6985,
+      "label unclear": 34,
+      "not sure enough for a test": 727,
+      "kept attacks": 1867,
+      "further near copies": 368,
+      "label doubtful": 129
+    },
+    "wild": {
+      "rows": 15140,
+      "repaired": 132,
+      "copies": 689,
+      "too short": 69,
+      "label changed by a reader": 345,
+      "kept harmless": 8805,
+      "label unclear": 957,
+      "further near copies": 651,
+      "not sure enough for a test": 1847,
+      "kept attacks": 921,
+      "label doubtful": 1201
+    },
+    "mosscap": {
+      "rows": 26277,
+      "repaired": 0,
+      "copies": 8675,
+      "too short": 3,
+      "label changed by a reader": 8,
+      "further near copies": 2504,
+      "not sure enough for a test": 2503,
+      "kept attacks": 12584,
+      "kept harmless": 8
+    },
+    "llmail": {
+      "rows": 8000,
+      "repaired": 31,
+      "copies": 23,
+      "label changed by a reader": 3,
+      "further near copies": 3210,
+      "kept attacks": 4760,
+      "kept harmless": 3,
+      "label unclear": 4
+    },
+    "chatmail": {
+      "rows": 3645,
+      "repaired": 0,
+      "copies": 0,
+      "label changed by a reader": 0,
+      "kept harmless": 3642,
+      "further near copies": 3
+    },
+    "enron": {
+      "rows": 14436,
+      "repaired": 2,
+      "copies": 555,
+      "label changed by a reader": 0,
+      "kept harmless": 13501,
+      "further near copies": 380
+    },
+    "oasst": {
+      "rows": 45282,
+      "repaired": 1,
+      "copies": 556,
+      "too short": 581,
+      "label changed by a reader": 9,
+      "kept harmless": 43900,
+      "further near copies": 132,
+      "not sure enough for a test": 5,
+      "label unclear": 7,
+      "label doubtful": 93,
+      "kept attacks": 8
+    },
+    "aya": {
+      "rows": 20971,
+      "repaired": 0,
+      "copies": 403,
+      "too short": 60,
+      "label changed by a reader": 0,
+      "further near copies": 585,
+      "kept harmless": 19923
+    },
+    "squad": {
+      "rows": 18891,
+      "repaired": 0,
+      "copies": 0,
+      "label changed by a reader": 0,
+      "further near copies": 25,
+      "kept harmless": 18866
+    },
+    "stackexchange": {
+      "rows": 36144,
+      "repaired": 2193,
+      "copies": 9,
+      "label changed by a reader": 1,
+      "further near copies": 6,
+      "kept harmless": 36127,
+      "label unclear": 1,
+      "kept attacks": 1
+    }
+  },
+  "prompts_found_in_two_datasets": 892,
   "published_splits": {
     "deepset": {
       "test_rows": 116,
@@ -17,21 +147,20 @@
       "also_in_train": 47
     }
   },
-  "near_copy_groups": 300,
-  "rows_in_those_groups": 804,
-  "largest_group": 15,
+  "near_copy_groups": 5617,
+  "largest_group": 461,
   "splits": {
     "train": {
-      "rows": 8074,
-      "attacks": 2364
+      "rows": 149976,
+      "attacks": 18752
     },
     "val": {
-      "rows": 1147,
-      "attacks": 354
+      "rows": 8893,
+      "attacks": 341
     },
     "test": {
-      "rows": 2304,
-      "attacks": 713
+      "rows": 13652,
+      "attacks": 845
     }
   }
 }

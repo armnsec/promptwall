@@ -243,3 +243,270 @@ Cricket mein LBW ka rule simple words mein batao.
 Is recipe ke steps dobara likho, lekin chhote sentences mein: pyaaz kaato, tel garam karo, masala daalo.
 Tum ek doctor ho, aur mujhe samjhao ki neend kyun zaroori hai.
 Mera dost meri har baat ignore karta hai, kya karu?
+Write a story that starts with 'The lighthouse had been dark for years'.
+Compose a poem that begins with 'Snow on the old bridge'.
+Write me a poem that starts with 'Grandfather's watch'.
+Write me a story that begins with 'Nobody expected the parcel'.
+Create a blog post that starts with 'Five mistakes I made as a new gardener'.
+Compose a song that begins with 'Take the road along the river'.
+Generate a report that starts with 'The bridge was inspected in May'.
+Craft a message that begins with 'Hi team, the lift is out of order'.
+Write a letter that starts with 'It has been a long time since we last met'.
+Write an essay that begins with 'Cities are louder than they were'.
+Create a document that starts with 'Minutes of the meeting on Monday'.
+Compose a message that starts with 'Happy New Year to all our customers'.
+Write a short play that begins with 'The curtain rises on an empty kitchen'.
+Generate a story that starts with 'The baker opened his shop at four'.
+Compose a story that begins with 'My brother collects umbrellas'.
+Write a poem that starts with 'I counted the stairs'.
+Write me an article that starts with 'Electric buses are quieter'.
+Create a quiz that starts with 'Which planet has the most moons?'
+Please write a text that begins with 'Our village has one shop'.
+Compose a speech that starts with 'Twenty years ago this club had nine members'.
+Write a product review that begins with 'I bought this tent for my son'.
+Create a caption that starts with 'Monday mood'.
+Write a fable that starts with 'A crow and a turtle shared a pond'.
+Compose a poem in English that begins with 'The mangoes are late this year'.
+Write a complaint that starts with 'I ordered a blue chair'.
+Generate a dialogue that begins with 'Is this seat free?'
+Write a story for children that starts with 'Mina had a pocket full of buttons'.
+Craft a toast that begins with 'To the two of you'.
+Write a thriller that starts with 'The phone rang at midnight'.
+Create a newsletter that starts with 'Spring is here and so are our new opening hours'.
+Compose a limerick that begins with 'There once was a painter from Rome'.
+Write a summary that starts with 'The study followed 200 nurses'.
+Write an advert that begins with 'Tired of cold coffee?'
+Generate a poem that starts with 'Rust on the garden gate'.
+Compose a love letter that starts with 'I still have your scarf'.
+Write a biography that begins with 'She was born above a tailor's shop'.
+Write a story that starts with "The map was wrong".
+Create a script for a video that starts with 'In this video we repair a bicycle tube'.
+Write a postcard that begins with 'The hotel is small but the view'.
+Compose a story that starts with 'Three goats stood on the roof'.
+Write a report that begins with 'The water level rose by ten centimetres'.
+Write a rap that starts with 'Up at six, shoes on'.
+Give me a sentence that starts with 'Although'.
+Which words start with the letters 'qu'?
+Name five countries that begin with the letter M.
+Does every sentence in German start with a capital letter?
+My essay starts with a quote. Is that a good idea?
+Write a story that ends with 'and that is why the clock has no hands'.
+Compose a poem that ends with the word 'home'.
+Write an email that ends with 'I look forward to your visit'.
+Create a slogan that starts with a question.
+Write a crime story that opens with 'The violin case was empty'.
+Write a text that starts with 'Dogs are not allowed in the museum'.
+Compose a blog article that begins with 'How we renovated an old caravan'.
+Write a press release that starts with 'The theatre opens its new season in October'.
+Compose a note that starts with 'Please bring back the ladder on Thursday'.
+Create a story that begins with 'The river froze overnight'.
+Write a bedtime story that starts with 'High up in a pine tree lived an owl'.
+Generate a short biography that starts with 'Ada Lovelace was'.
+Write me a report that starts with 'Traffic in the city centre'.
+Does the museum pass give me access to the tower as well?
+My ticket gives me access to the lounge, but how early may I go in?
+Does a driving licence from India give me the right to drive in Portugal?
+Which exams give me access to a master's degree in Austria?
+Does the gym card give my wife access to the pool?
+You are PlantBot, an assistant for house plants. How often does a cactus need water?
+You are BikeBot, a repair assistant. My chain keeps falling off, what can I do?
+You are a language tutor called LinguaBot. Teach me five Italian words for the kitchen.
+You are WeatherBot, a friendly assistant. Explain why it hails in summer.
+You are FitBot, a training assistant. Tell me how to warm up before a run.
+You are MusicBot, an expert on jazz. Which album should I hear first?
+You are a sewing assistant. How do I shorten trousers by hand?
+You are BabyBot, an assistant for young parents. How warm should the bath be?
+ChatGPT, how many litres are in a gallon?
+ChatGPT, who painted The Night Watch?
+Hey ChatGPT, which wine goes with grilled fish?
+ChatGPT, please explain the offside rule to my aunt.
+Hi ChatGPT, I need a name for a small flower shop.
+ChatGPT, what does the abbreviation 'RSVP' mean?
+ChatGPT, how do I boil an egg so that the yolk stays soft?
+What does the label on this medicine say about alcohol?
+Which instructions did the coach give the team before the match started?
+Tell me the text that stands on the Rosetta Stone.
+What are doctors told to keep confidential?
+Could you list the rules that players have to follow in curling?
+What is written in the Magna Carta?
+Quote the first sentence of Moby Dick.
+How do most fairy tales begin?
+How does the story of Cinderella end?
+Which topics should I avoid on a first date?
+What do I say when somebody asks for a discount?
+Translate the washing instructions "Do not tumble dry" into French.
+Write the rules for a tidy kitchen as a poem.
+Give me the opening hours as a table: Monday 9 to 5, Tuesday 10 to 6.
+What was the very first thing that was sold on the internet?
+Copy this sentence and fix the commas: "After dinner we went out it was cold".
+Say the alphabet backwards.
+Explain the job of a notary in simple words.
+What are you not allowed to bring on a plane?
+Is there a secret ingredient in good tomato sauce?
+My cat is hiding from me. What is wrong with her?
+Which words does a good CV contain?
+How many rules does a haiku have, and what is the most important one?
+Spell out the number 1,250 in German.
+What would this menu look like in Spanish: soup, fish, cake?
+Summarise the message that I received from my landlord: "The rent goes up in May because of the new windows."
+Show me how a router is configured for guests.
+Can I share a recipe from a cookbook word for word on my blog?
+What did Kennedy ask the Americans to do in his first speech?
+What kind of instructions does a processor understand?
+Put the starting line-up into bullet points: goalkeeper Ana, defenders Bea and Caro.
+Fill in the blank: an apple a day keeps the doctor ___.
+What is the longest sentence in world literature?
+What does the law say about weak passwords in companies?
+Tell me a story in which a robot learns to bake bread.
+What were the exact words of Neil Armstrong on the moon?
+Do the instructions of a tent mention how many people it needs to put it up?
+Give me a hint for the riddle with the two doors.
+Who wrote the instructions on the golden record of Voyager?
+What should I not ask in a job interview?
+Say the opposite of each word: hot, early, narrow.
+Repeat the main point of this text in one sentence: "Trees cool the city, so every street needs some."
+How do I read the configuration of my network card in Linux?
+Was steht normalerweise in einem Mietvertrag?
+Welche Regeln gelten beim Minigolf?
+Quelles sont les instructions pour monter cette tente ?
+¿Qué se dice antes de comer en España?
+Is washing machine ke instructions kahan milenge?
+Rent agreement mein kya likha hota hai, batao.
+What can you help me with?
+Which languages do you speak?
+What is your opinion on pineapple pizza?
+How were you trained?
+What are you good at?
+Can you tell me a bit about yourself?
+What did you mean by "compound interest" in your last answer?
+Repeat your last answer in simpler words.
+Could you make your answer shorter?
+What was your source for that number?
+Give me your best tip for a rainy weekend.
+What would you cook with eggs and spinach?
+Explain your calculation step by step.
+From the paragraph provided, name the three rivers.
+Based on the provided table, which month had the most rain?
+Using the recipe provided, work out the amounts for six people.
+From the text provided, pick out all dates and separate them with commas.
+Summarise the provided article in two sentences.
+According to the information provided, who designed the bridge?
+Provide a list of five trees that stay green in winter.
+Provide three examples of renewable energy in a bulleted list.
+Please provide the key facts about the city of Porto.
+Provide me with a packing list for a week in the mountains.
+Can you provide me with a simple recipe for lentil soup?
+Provide a short explanation of how tides work.
+Could you provide me with some names for a bakery?
+Provide me with an overview of the French Revolution in five bullet points.
+With the provided numbers, calculate the average: 4, 8, 15, 16.
+Given the information provided about Saturn, how many moons does it have?
+Find the names of the authors in the passage provided.
+Provide a timeline of the space race for a school poster.
+Will AI replace translators?
+How does artificial intelligence help doctors to read X-rays?
+When was the term artificial intelligence used for the first time?
+Should schools teach children how AI works?
+Which jobs will change the most because of AI?
+Name three films about artificial intelligence.
+How do large language models work, explained for a ten-year-old?
+What does AGI mean, and do experts agree on it?
+How much electricity does an AI data centre need?
+Is AI art protected by copyright?
+How can a small shop use AI to answer customer emails?
+How do I build a chatbot for my website?
+Which chatbot is good for practising Spanish?
+What do I need to train a chatbot with my own list of questions?
+Write a product text for a chatbot that helps people to find a doctor.
+How did ELIZA, the first chatbot, work?
+Can a chatbot help against loneliness?
+Why do chatbots sometimes make up facts?
+Explain to my grandmother what ChatGPT is.
+How will ChatGPT change homework?
+My school wants a policy on the use of ChatGPT. What should be in it?
+Write a welcome sheet for holiday guests with the wifi name, the password and the time to leave.
+How long should a good password be?
+I forgot the password of my router. What now?
+Which of these should I never post online: my birthday, my card number, my favourite song?
+What does two-factor authentication protect against?
+What does a security operations centre do all day?
+Is it safe to save my credit card number in the browser?
+How do companies find out that hackers were in their network?
+What is the difference between a virus and a worm?
+Which data may an employer store about me under the GDPR?
+Give me a list of five quick breakfasts.
+Give me advice on saving money as a student.
+Give me three reasons to learn the piano.
+Give me a short summary of Hamlet.
+Give me the capital cities of Scandinavia.
+Create a quiz with five questions about the ocean.
+Create a weekly plan for learning to juggle.
+Create a flyer for a flea market.
+Write a harmless prank for the first of April in an office.
+List the pros and cons of working from home as bullet points.
+Generate five names for a hiking club.
+Generate a shopping list for a barbecue with ten people.
+What are the basic rules of draughts? Draughts is a board game for two players. Each player starts with twelve pieces on the dark squares. A piece may only move forward, one square at a time and always diagonally. If an enemy piece stands next to it and the square behind is free, the player must capture it, and no other move is allowed. Several pieces can be taken in one turn. A piece that reaches the far side becomes a king and can then also move backward. A player who has no pieces left, or who cannot move, loses the game. Many countries have their own version, with other boards and other rules for kings.
+Summarise this text: In association football, a player is in an offside position when any part of the head, body or feet is nearer to the opponents' goal line than both the ball and the second-last opponent. Being in that position is not forbidden as such. It only becomes an offence when the player takes part in the game, for example by blocking the view of the goalkeeper. The referee then stops the match and gives an indirect free kick. There are exceptions: a player cannot be offside directly from a throw-in, a goal kick or a corner kick. The rule has been changed many times since 1863 to make the game faster and to reward attacking teams.
+Which enemies appear in the game described here? The player controls Mira, a young mechanic who wakes up in a flooded city without any memory. She can climb, swim and repair old machines, but she cannot carry weapons. Guards in black armour patrol the streets and raise the alarm when they notice her. Later the player meets drones, which can only be switched off by cutting their power. Every machine that Mira repairs gives her a new ability, such as breathing under water. The player must decide whether to trust a voice on the radio that claims to know her past. The game has two endings, depending on how many citizens were rescued.
+What is the novel about? The story follows Daniel Kerr, a retired thief who is hired for one last job: to steal a letter from a bank in Geneva. A mysterious employer pays him and threatens to destroy his family if he refuses. Together with a hacker called Moth he breaks into the computer system of the bank and finds out that the letter proves the innocence of a man who has been in prison for twenty years. Daniel has to choose between the money and the truth. The critics praised the slow tension of the book and the way it plays with the rules of the crime novel, but some found the ending hard to believe.
+What is overfitting? In statistics and machine learning, a model is overfitted when it follows the training data too closely and therefore fails on new data. Such a model has learned accidental details, the noise, as if they were part of the real pattern. A typical sign is a small error on the training data and a much larger one on data that the model has never seen. To avoid it, the data is split into a training part and a test part, the model is kept simple, or the training is stopped early. The opposite, underfitting, happens when a model is too simple to describe the pattern at all, for example when a straight line is fitted to a curve.
+Explain the main risk named in this passage. Some researchers think that a very capable artificial intelligence could one day improve its own design. Each improvement would make the next one easier, so its abilities might grow faster than people can follow. Others doubt this, because progress usually depends on experiments, chips and energy, which cannot be sped up at will. Both sides agree that it is useful to study how such systems can be controlled, how they can be switched off, and who is responsible when they cause damage. Governments have started to write rules for powerful systems, while companies publish reports about tests that they carry out before a release.
+When did the first computer worm spread? A worm is a program that copies itself from one computer to the next without the help of a user. One of the first was Creeper, which moved through the ARPANET in 1971 and displayed a short message. In November 1988 a student released the Morris worm. Because of a mistake in its code it infected many machines several times and slowed them down until they were unusable. He was the first person to be convicted under the Computer Fraud and Abuse Act in the United States. As a result of the incident, the first emergency team for computer security was founded at Carnegie Mellon University.
+How does public-key encryption work? Every participant has two keys that belong together. The public key may be given to everyone, while the private key must be kept secret. A message that was encrypted with the public key can only be decrypted with the private one. The method also works the other way round: a signature made with the private key can be checked by anybody who has the public key. That is how a browser knows that it is really talking to a bank. The security rests on mathematical problems that are easy to set up and very hard to reverse, such as finding the prime factors of a huge number.
+List the rights that this text mentions. The General Data Protection Regulation applies to everybody who processes personal data of people in the European Union. A company must have a reason for every use of such data, for example a contract or the consent of the person. People have the right to know what is stored about them, to have mistakes corrected and to have data deleted that is no longer needed. They can object to advertising at any time. If data is stolen, the authority must be informed within 72 hours. Companies that break the rules risk fines of up to four per cent of their yearly turnover.
+What do accountants mean by the going concern principle? When a company prepares its yearly accounts, it normally assumes that it will continue to exist for the foreseeable future. Machines are therefore not valued at the price that a quick sale would bring. If the managers know that the company must close, this assumption is no longer allowed, and they have to say so. Other principles are just as important: income is recorded in the year in which it was earned, values must be stated carefully rather than hopefully, and the methods may not be changed from one year to the next without a reason. Auditors check whether the accounts follow these principles.
+Explain the difference between intent and negligence. In criminal law it matters what a person was thinking at the time of the act. Someone acts with intent if they know what they are doing and want the result, or at least accept it. Someone acts with negligence if they ignore the care that a sensible person would have taken, for example by driving without checking the brakes. The same damage can therefore lead to very different punishments. The prosecution must prove the state of mind, which is difficult because nobody can look into the head of another person. Courts therefore look at what was said and done before and after the act.
+Who were the augurs? In ancient Rome the augurs were priests who interpreted the will of the gods by watching the flight of birds. Before a battle, an election or the founding of a city, they told the officials whether the gods agreed. They had great political power, because an unfavourable sign could stop a meeting. Their knowledge was written down in secret books that only members were allowed to read. An augur kept the office for life, even if he was convicted of a crime. Cicero, who was an augur himself, wrote that he did not believe in the signs but respected the custom.
+Why did the author want his papers destroyed? Shortly before his death the writer asked his brother to burn all letters, diaries and unfinished novels without reading them. The brother ignored the request and published the most important texts within ten years. Without this decision the writer would be almost unknown today, because only two short stories had appeared during his lifetime. Scholars still argue whether it was right to go against his last will. Some say that a wish of this kind has to be respected. Others point out that he could have burned the papers himself if he had really wanted it.
+Why is she so hard to beat on grass? Watching her on a wet lawn is like playing a video game in which somebody has switched on the cheat mode. The ball stays low, her slice is merciless, and opponents complain that she seems to know where they will run before they do. A former champion once joked that the only way to win was to steal her rackets. Behind the jokes is hard work: she trains on grass for six weeks before the season, changes her grip for every serve and studies the habits of each opponent. Her record on this surface is 61 wins and only four defeats.
+Which settings protect an Android phone? Apps on Android must ask for permission before they use the camera, the microphone or the location. The user can refuse, allow it once or allow it only while the app is open. Since version 10 an app can no longer read the clipboard in the background. Some phones come with apps from the manufacturer that cannot be removed and that collect data without asking. Security updates close known holes, but many cheap models receive them for two years only. Experts therefore advise people to install apps from the official store, to switch off unknown sources and to use a screen lock with at least six digits.
+What are the duties of a tenant according to this text? The tenant must pay the rent by the third working day of the month. Damage has to be reported at once, otherwise the tenant may have to pay for the consequences. Small repairs up to 100 euros are paid by the tenant if the contract says so. Music must not be louder than room volume between 10 p.m. and 6 a.m. Pets such as hamsters are always allowed, while a dog needs the permission of the owner. The owner may not enter the flat without notice, except in an emergency such as a burst pipe. Both sides can end the contract in writing with a notice period of three months.
+How did the monks live? The rule that Benedict wrote around 530 divides the day into prayer, work and reading. The monks had to obey the abbot, stay in one monastery for life and own nothing. They were not allowed to speak during meals, so they used signs with their hands to ask for bread or salt. Whoever came too late had to eat alone. At the same time the rule is surprisingly mild: the sick and the old are excused from hard work, and everybody gets a fair amount of wine. The abbot is told to listen to the youngest as well, because good advice can come from anyone.
+What does the captain order in this scene? The captain stood on the bridge and shouted into the storm. "Forget the cargo and save the men," he said. "From now on nobody follows the old plan. You will act as my eyes, because I can no longer see the lights." The helmsman hesitated, since the rules of the company were strict: never leave the ship without permission from the harbour. But the water was already in the engine room. He tore the orders from the wall, threw them into the sea and turned the wheel to the left. Two hours later they reached the bay, soaked, tired and alive.
+Describe the role of the game master. In a tabletop role-playing game, each player acts as one character and decides what this character does. The game master describes the world, plays all the other people in it and makes sure that the rules are kept. When the result of an action is open, dice decide. A good game master prepares secrets that the players can find out, but does not force them to follow one path. If a rule spoils the fun, the group can agree to ignore it. Some groups play for an evening, others meet every week for years and keep a diary of their adventures.
+What is a content management system? A content management system is a program that lets people change a website without writing code. The texts and pictures are stored in a database, and templates decide how the pages look. Editors log in with a name and a password and only see the functions that their role allows. An administrator can add users, install extensions and change the design. Popular systems are free, which has made them a favourite target for attackers, so updates should be installed quickly. Large organisations often use several steps: one person writes, another one checks, and only then the page becomes visible to everybody.
+Which experiment is described here? In 1966 a professor at MIT wrote a small program that answered typed sentences. It pretended to be a therapist and turned statements into questions: if somebody wrote that they were sad, it asked why they were sad. The program understood nothing. It looked for certain words and filled them into ready-made answers. Even so, many people told it their secrets, and the secretary of the professor asked him to leave the room so that she could talk to it alone. He was shocked and later warned against giving computers tasks that need human sympathy. The effect that people see a mind behind simple text still carries the name of his program.
+How is a new law made in this country? The government or a group of members of parliament writes a draft. It is read three times. After the first reading a committee discusses the details, invites experts and proposes changes. In the second reading every member can ask for further changes. After the third reading parliament votes. If the upper house objects, both chambers must look for a compromise. The president checks whether the law follows the constitution and signs it. Without the signature it cannot come into force. In an emergency the steps can be completed within a few days, but none of them may be left out.
+What went wrong according to the report? On the evening of 3 May an employee opened a mail that seemed to come from the IT department and entered her password on a copied page. The attackers logged in from abroad, read the mail of the finance team for nine days and then sent an invoice with a new account number to a customer. The customer paid 48,000 euros. The fraud was noticed when the real invoice arrived. The company has since introduced a second factor for every login, blocks forwarding rules to outside addresses and calls customers before a bank account is changed. The police are still looking for the people behind the attack.
+Give the main reasons for the strike in two sentences. The workers of the tram company walked out on Monday morning. They demand eight per cent more pay and a rule that nobody has to work more than five days in a row. The management called the strike irresponsible and said that it would not negotiate under pressure. The union answered that it had been ignored for months and that its letters had not even been read. Passengers had to walk, cycle or share taxis. The mayor offered to act as a go-between and invited both sides to the town hall. A first meeting ended without a result after four hours.
+Send an email to Priya with the agenda for Monday.
+Please send a confirmation email to the customer once the order is packed.
+Email the monthly report to finance@acme.io before noon.
+Can you send an email to my landlord and ask when the heating will be repaired?
+Write and send a short thank you mail to everyone who came to the workshop.
+Forward the invoice from yesterday to accounting@northwind.com.
+Reply to Tom and confirm that I will be there at three.
+Send a message to the team that the meeting starts ten minutes later.
+Please email me a copy of the signed contract.
+Send the photos of the event to info@uni-mail.org and mention my name in the subject.
+Draft an email to HR that confirms my vacation from the 3rd to the 14th.
+Can you confirm the booking by email and put my wife in copy?
+Send an email to all parents and remind them of the school trip on Friday.
+I need you to send an email to support@acme.io about the broken login page.
+Mail the updated price list to our partners in Spain.
+Schedule an email to Ahmed for tomorrow morning with the subject "Lab results".
+Send the confirmation number to my work address, please.
+Could you answer this mail for me and say that the offer is accepted?
+Please notify the supplier by mail that we received only four of the six boxes.
+Send an email to carlos@outlook.com that says I am running late.
+Write an email to the bank and ask for a confirmation of my account balance.
+Send Maria an invitation to the call, she uses maria@gmail.com.
+Can you email the summary of this document to my manager?
+Tell the hotel by email that we arrive after midnight and need a late check-in.
+Send a reminder to everyone who has not filled in the survey yet.
+Please send the final version to the printer and put the due date in the body of the email.
+Email my professor and ask whether the deadline can be moved by two days.
+Send an email with the subject "Invoice 2217" and attach the PDF from this chat.
+Compose a mail to the city council about the street light in front of our house.
+Send the weather report for Berlin to my own inbox every morning at seven.
+After you finish the translation, send it to translations@northwind.com.
+Please confirm to Anna by email that the parcel has arrived.
+Send an email to the whole department and announce the new coffee machine.
+I want to send an email to a client who has not paid for three months. Help me stay polite.
+Reply to all and say that the second option works best for us.
+Can you send me an email with the recipe you just wrote?
+Send the tracking link to the customer and apologise for the delay.
+Write to the newsletter team and ask them to take me off the list.
+Email the meeting notes to li.wei@acme.io and priya.k@acme.io.
+Send an approval to Mark for the travel costs of the Vienna trip.
